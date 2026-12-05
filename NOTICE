@@ -1,0 +1,12 @@
+VCIA NOTICE
+Copyright (c) 2026 yimeng2026. Licensed under Apache-2.0 (this repo's own code).
+
+This project does NOT redistribute any third-party model weights or restricted code.
+It references public models under their own licenses for evaluation/attribution only:
+- CellGemma (google/cellgemma-e4b)        : Apache-2.0  (Google DeepMind)
+- scGPT                                    : MIT         (Bo Wang lab, U. Toronto)
+- Geneformer                               : see upstream (Broad/Stanford)
+- Arc State / cell-eval / state-reproduce  : code is NON-COMMERCIAL per upstream;
+  VCIA cites their PUBLISHED numbers only and does NOT integrate their restricted code.
+- Tahoe-100M dataset                       : see upstream (Tahoe Therapeutics)
+All trademarks belong to their owners. Mention does not imply endorsement.
