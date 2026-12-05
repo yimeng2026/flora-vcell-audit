@@ -415,5 +415,140 @@
       "evidence_ceiling": "machine_checked",
       "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
     }
+  },
+  "_vs_methods": {
+    "Pearson_Delta": {
+      "metric": "Pearson_Delta",
+      "CG_leads_methods_frac": 0.944,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEG_R2_k10": {
+      "metric": "DEG_R2_k10",
+      "CG_leads_methods_frac": 0.696,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEG_R2_k20": {
+      "metric": "DEG_R2_k20",
+      "CG_leads_methods_frac": 0.846,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEG_R2_k50": {
+      "metric": "DEG_R2_k50",
+      "CG_leads_methods_frac": 0.857,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEG_R2_k100": {
+      "metric": "DEG_R2_k100",
+      "CG_leads_methods_frac": 0.818,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEoverlap_n50": {
+      "metric": "DEoverlap_n50",
+      "CG_leads_methods_frac": 0.55,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEoverlap_n100": {
+      "metric": "DEoverlap_n100",
+      "CG_leads_methods_frac": 0.762,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEoverlap_n200": {
+      "metric": "DEoverlap_n200",
+      "CG_leads_methods_frac": 0.571,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEoverlap_n500": {
+      "metric": "DEoverlap_n500",
+      "CG_leads_methods_frac": 0.45,
+      "verdict": "NOT_LEADING",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEoverlap_nN": {
+      "metric": "DEoverlap_nN",
+      "CG_leads_methods_frac": 0.136,
+      "verdict": "NOT_LEADING",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "PR_AUC": {
+      "metric": "PR_AUC",
+      "CG_leads_methods_frac": 0.043,
+      "verdict": "NOT_LEADING",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "ROC_AUC": {
+      "metric": "ROC_AUC",
+      "CG_leads_methods_frac": 0.087,
+      "verdict": "NOT_LEADING",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DE_direction_match": {
+      "metric": "DE_direction_match",
+      "CG_leads_methods_frac": 0.944,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DE_sig_recall": {
+      "metric": "DE_sig_recall",
+      "CG_leads_methods_frac": 0.091,
+      "verdict": "NOT_LEADING",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DE_Spearman_LFC": {
+      "metric": "DE_Spearman_LFC",
+      "CG_leads_methods_frac": 0.773,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEG_MMD_k20": {
+      "metric": "DEG_MMD_k20",
+      "CG_leads_methods_frac": 0.7,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "DEG_MMD_k100": {
+      "metric": "DEG_MMD_k100",
+      "CG_leads_methods_frac": 0.793,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "W1_DEG_k20": {
+      "metric": "W1_DEG_k20",
+      "CG_leads_methods_frac": 0.85,
+      "verdict": "LEADS_METHODS",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    },
+    "W1_DEG_k100": {
+      "metric": "W1_DEG_k100",
+      "CG_leads_methods_frac": 0.231,
+      "verdict": "NOT_LEADING",
+      "evidence_ceiling": "machine_checked",
+      "note": "proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"
+    }
   }
 }
