@@ -194,5 +194,34 @@
       ],
       "evidence_ceiling": "machine_checked"
     }
+  },
+  "_crossmetric": {
+    "Pearson_Delta(A.9)": {
+      "metric": "Pearson_Delta(A.9)",
+      "verdict": "DOMINANT_ON_METRIC",
+      "CG_beats_MS": "32/32",
+      "mean_excess": 0.141,
+      "CG_below_MS_splits": 0,
+      "evidence_ceiling": "machine_checked",
+      "caveat": "宽表列合并，CG=首值/MS=末三之一(UB前)，逐值需对 PDF 复核"
+    },
+    "DEG_R2_k10(A.10)": {
+      "metric": "DEG_R2_k10(A.10)",
+      "verdict": "MARGIN_SHRINKS_INVERTS_ON_SUBSET",
+      "CG_beats_MS": "24/32",
+      "mean_excess": 0.029,
+      "CG_below_MS_splits": 8,
+      "evidence_ceiling": "machine_checked",
+      "caveat": "宽表列合并，CG=首值/MS=末三之一(UB前)，逐值需对 PDF 复核"
+    },
+    "ROC_AUC(A.13)": {
+      "metric": "ROC_AUC(A.13)",
+      "verdict": "MARGIN_SHRINKS_INVERTS_ON_SUBSET",
+      "CG_beats_MS": "23/32",
+      "mean_excess": 0.014,
+      "CG_below_MS_splits": 9,
+      "evidence_ceiling": "machine_checked",
+      "caveat": "宽表列合并，CG=首值/MS=末三之一(UB前)，逐值需对 PDF 复核"
+    }
   }
 }
