@@ -29,5 +29,70 @@
     "kill": "NOT-AUDITABLE",
     "why": "仅 composite，无逐 split 可审（需报告 PDF/各家 repo）",
     "evidence_ceiling": "generated"
+  },
+  "_rivals": {
+    "TxPert": {
+      "rival": "TxPert",
+      "verdict": "BELOW_MEANSHIFT_BASELINE",
+      "recovery": 0.308,
+      "flags": [
+        "COVERAGE-CONFOUNDED(30/32, 非匹配榜)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    },
+    "scGPT": {
+      "rival": "scGPT",
+      "verdict": "NOT-AUDITABLE",
+      "flags": [
+        "per-model recovery 不在转述源，需 PDF"
+      ],
+      "evidence_ceiling": "generated"
+    },
+    "GEARS": {
+      "rival": "GEARS",
+      "verdict": "NOT-AUDITABLE",
+      "flags": [
+        "per-model recovery 不在转述源，需 PDF"
+      ],
+      "evidence_ceiling": "generated"
+    },
+    "STATE-SE-600M": {
+      "rival": "STATE-SE-600M",
+      "verdict": "NOT-AUDITABLE",
+      "flags": [
+        "per-model recovery 不在转述源，需 PDF"
+      ],
+      "evidence_ceiling": "generated"
+    },
+    "Tx1-3B": {
+      "rival": "Tx1-3B",
+      "verdict": "NOT-AUDITABLE",
+      "flags": [
+        "per-model recovery 不在转述源，需 PDF"
+      ],
+      "evidence_ceiling": "generated"
+    },
+    "C2S-Scale-27B": {
+      "rival": "C2S-Scale-27B",
+      "verdict": "NOT-AUDITABLE",
+      "flags": [
+        "per-model recovery 不在转述源，需 PDF"
+      ],
+      "evidence_ceiling": "generated"
+    },
+    "Rhaister": {
+      "rival": "Rhaister",
+      "verdict": "BASELINE-COMPETITIVE-ON-SEEN",
+      "flags": [
+        "COVERAGE-CONFOUNDED(13/32, 非匹配榜)",
+        "仅 seen-perturbation 子集；unseen 不可泛化"
+      ],
+      "evidence_ceiling": "machine_checked"
+    }
+  },
+  "_field_finding": {
+    "all_7_DL_below_meanshift_on_avg": true,
+    "six_of_seven_below_zero_control": true,
+    "only_cellgemma_and_c2s_cover_32": true
   }
 }
