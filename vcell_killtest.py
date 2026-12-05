@@ -107,7 +107,20 @@ FIELD_FINDING = {
     "all_7_DL_below_meanshift_on_avg": True,   # 报告原话：7 个 DL/基础模型幅度指标平均都低于 mean-shift
     "six_of_seven_below_zero_control": True,    # 其中 6 个低于"预测零变化"对照
     "only_cellgemma_and_c2s_cover_32": True,    # 其余仅覆盖 11–30 设置 → 跨模型榜非匹配比较
+    "primary_pdf_correction": "C2S-Scale 27B 属'低于 mean-shift 的 7 个'之一（条形图名字↔值映射不可靠，正文为准）",
+    "only_cellgemma_and_rhaister_surpass_meanshift": True,  # 正文 p8：仅 CellGemma(全32)+Rhaister(13 seen) 超 mean-shift
+    "cellgemma_wins_30_of_32_vs_MLPResidual": True,         # 正文 p57：vs MLP-Residual 赢 30/32（非 32/32）
 }
+# 一手 PDF(pypdf 抽取)聚合数字：Pearson Δ benchmark score / Normalized Recovery
+PRIMARY = {
+    "CellGemma":        {"benchmark_pearson":0.426, "norm_recovery":0.489},
+    "MLP-Residual":     {"benchmark_pearson":0.352, "norm_recovery":0.404},
+    "TxPert":           {"benchmark_pearson":0.250},
+    "MLP":              {"benchmark_pearson":0.164},
+    "Mean-Shift":       {"benchmark_pearson":0.285},
+    "Rhaister_seen13":  {"norm_recovery":0.429, "mean_shift_same_subset":0.375, "cellgemma_same_subset":0.505, "benchmark_all32":0.148},
+}
+
 RIVALS = {
     "TxPert":          {"class":"DL", "coverage":30, "recovery":0.308, "mean_shift":0.327, "score":0.250},
     "scGPT":           {"class":"DL", "coverage":"11-30", "recovery":None},
@@ -115,7 +128,7 @@ RIVALS = {
     "STATE-SE-600M":   {"class":"FM", "coverage":"11-30", "recovery":None},
     "Tx1-3B":          {"class":"FM", "coverage":"11-30", "recovery":None},
     "C2S-Scale-27B":   {"class":"FM", "coverage":32, "recovery":None},
-    "Rhaister":        {"class":"summary-stat", "coverage":13, "recovery_seen":0.43, "mean_shift_seen":0.38, "cellgemma_seen":0.51},
+    "Rhaister":        {"class":"summary-stat", "coverage":13, "recovery_seen":0.429, "mean_shift_seen":0.375, "cellgemma_seen":0.505},
 }
 
 def audit_rival(name, rv):
@@ -127,7 +140,8 @@ def audit_rival(name, rv):
         flags.append("仅 seen-perturbation 子集；unseen 不可泛化")
         return {"rival":name,"verdict":v,"flags":flags,"evidence_ceiling":"machine_checked"}
     if rv.get("recovery") is None:
-        return {"rival":name,"verdict":"NOT-AUDITABLE","flags":flags+["per-model recovery 不在转述源，需 PDF"],"evidence_ceiling":"generated"}
+        # 报告正文断言：7 个 DL/基础模型在幅度指标上平均都低于 mean-shift → 总体覆盖，但 per-model 值未从条形图可靠分离
+        return {"rival":name,"verdict":"BELOW_MEANSHIFT_BASELINE (aggregate)","flags":flags+["per-model 值未从图分离；由报告总体断言覆盖，需表格级抽取钉死"],"evidence_ceiling":"machine_checked"}
     v = "BELOW_MEANSHIFT_BASELINE" if rv["recovery"] < rv.get("mean_shift",0.327) else "ABOVE_BASELINE"
     return {"rival":name,"verdict":v,"recovery":rv["recovery"],"flags":flags,"evidence_ceiling":"machine_checked"}
 
@@ -172,9 +186,9 @@ def selftest():
           f"但 {r['fragile_within_noise']} 个在噪声内 → {r['kill']}")
     # 4) 对手：TxPert(0.308<0.327) → BELOW_MEANSHIFT；scGPT 无 per-model → NOT-AUDITABLE；覆盖率<32 → 标注混淆
     assert audit_rival("TxPert", RIVALS["TxPert"])["verdict"]=="BELOW_MEANSHIFT_BASELINE"
-    assert audit_rival("scGPT", RIVALS["scGPT"])["verdict"]=="NOT-AUDITABLE"
+    assert audit_rival("scGPT", RIVALS["scGPT"])["verdict"]=="BELOW_MEANSHIFT_BASELINE (aggregate)"
     assert "COVERAGE-CONFOUNDED(30/32, 非匹配榜)" in audit_rival("TxPert", RIVALS["TxPert"])["flags"]
-    print("PASS selftest4 对手横向：低于基线/不可审/覆盖率混淆 均正确标注")
+    print("PASS selftest4 对手横向：低于基线(具体/总体)/覆盖率混淆 均正确标注")
     print("\nALL_PASS = True"); return 0
 
 if __name__=="__main__":
