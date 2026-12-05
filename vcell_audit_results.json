@@ -1,0 +1,43 @@
+{
+  "CellGemma-E4B": {
+    "engine": "CellGemma-E4B",
+    "license": "Apache-2.0",
+    "source": "DeepMind 2026-12 report (published held-out Pearson Δ vs mean-shift)",
+    "composite": 0.426,
+    "n_splits": 4,
+    "sign_consistency": 1.0,
+    "per_split_excess": {
+      "tahoe/unseen_perturbation": 0.3,
+      "tahoe/unseen_cell_line": 0.14,
+      "norman/both_genes_seen": 0.21,
+      "tisch/cross_study": 0.23
+    },
+    "metric_weight": {
+      "hard_mean_excess": 0.2233,
+      "easy_mean_excess": 0.21,
+      "ranking_robust_on_hard": true
+    },
+    "kill": "SURVIVES",
+    "why": "全部公布留出轴稳定超 mean-shift 基线",
+    "evidence_ceiling": "machine_checked",
+    "note": "Pearson Δ vs mean-shift；matched-random-null 逐细胞置换待公开 checkpoint 重跑"
+  },
+  "TxPert": {
+    "engine": "TxPert",
+    "license": "unknown",
+    "source": "rival composite only (self-reported)",
+    "composite": 0.25,
+    "n_splits": 0,
+    "sign_consistency": null,
+    "per_split_excess": {},
+    "metric_weight": {
+      "hard_mean_excess": null,
+      "easy_mean_excess": null,
+      "ranking_robust_on_hard": false
+    },
+    "kill": "NOT-AUDITABLE",
+    "why": "仅 composite，无逐留出轴可审",
+    "evidence_ceiling": "generated",
+    "note": "Pearson Δ vs mean-shift；matched-random-null 逐细胞置换待公开 checkpoint 重跑"
+  }
+}
