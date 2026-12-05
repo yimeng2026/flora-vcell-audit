@@ -101,8 +101,38 @@ def audit(name, eng):
         "note":"作者自报聚合指标 + 我方统计再处理；matched-random-null 逐细胞置换待 checkpoint 重跑",
     }
 
+# ---- 对手横向数据：来自 Google 技术报告，经 ≥3 个一致二手源转述（OrcaRouter/drozdogan/epyhia）；
+#      主 PDF(92页)未直接解析 → 证据封顶 machine_checked，per-model 缺失项标 NOT-AUDITABLE。
+FIELD_FINDING = {
+    "all_7_DL_below_meanshift_on_avg": True,   # 报告原话：7 个 DL/基础模型幅度指标平均都低于 mean-shift
+    "six_of_seven_below_zero_control": True,    # 其中 6 个低于"预测零变化"对照
+    "only_cellgemma_and_c2s_cover_32": True,    # 其余仅覆盖 11–30 设置 → 跨模型榜非匹配比较
+}
+RIVALS = {
+    "TxPert":          {"class":"DL", "coverage":30, "recovery":0.308, "mean_shift":0.327, "score":0.250},
+    "scGPT":           {"class":"DL", "coverage":"11-30", "recovery":None},
+    "GEARS":           {"class":"DL", "coverage":"11-30", "recovery":None},
+    "STATE-SE-600M":   {"class":"FM", "coverage":"11-30", "recovery":None},
+    "Tx1-3B":          {"class":"FM", "coverage":"11-30", "recovery":None},
+    "C2S-Scale-27B":   {"class":"FM", "coverage":32, "recovery":None},
+    "Rhaister":        {"class":"summary-stat", "coverage":13, "recovery_seen":0.43, "mean_shift_seen":0.38, "cellgemma_seen":0.51},
+}
+
+def audit_rival(name, rv):
+    flags=[]
+    if isinstance(rv.get("coverage"), int) and rv["coverage"] < 32:
+        flags.append(f"COVERAGE-CONFOUNDED({rv['coverage']}/32, 非匹配榜)")
+    if rv["class"]=="summary-stat":
+        v = "BASELINE-COMPETITIVE-ON-SEEN" if rv["recovery_seen"] > rv["mean_shift_seen"] else "BELOW_MEANSHIFT_BASELINE"
+        flags.append("仅 seen-perturbation 子集；unseen 不可泛化")
+        return {"rival":name,"verdict":v,"flags":flags,"evidence_ceiling":"machine_checked"}
+    if rv.get("recovery") is None:
+        return {"rival":name,"verdict":"NOT-AUDITABLE","flags":flags+["per-model recovery 不在转述源，需 PDF"],"evidence_ceiling":"generated"}
+    v = "BELOW_MEANSHIFT_BASELINE" if rv["recovery"] < rv.get("mean_shift",0.327) else "ABOVE_BASELINE"
+    return {"rival":name,"verdict":v,"recovery":rv["recovery"],"flags":flags,"evidence_ceiling":"machine_checked"}
+
 def run():
-    out={}; 
+    out={}
     for name,eng in ENGINES.items():
         r=audit(name,eng); out[name]=r
         print(f"\n=== {name} ({r['license']}) ===")
@@ -112,6 +142,14 @@ def run():
               f"统计稳健(z>=1.96)={r['statistically_robust_beats']}  噪声内={r['fragile_within_noise']}")
         print(f"  KILL: {r['kill']}   ceiling: {r['evidence_ceiling']}")
         print(f"  噪声内 split: {r['fragile_splits']}")
+    # 对手横向
+    riv={}
+    print("\n=== RIVALS (cross-model, coverage-aware) ===")
+    for name,rv in RIVALS.items():
+        a=audit_rival(name,rv); riv[name]=a
+        print(f"  {name:16s} {a['verdict']:32s} {a['flags']}")
+    out["_rivals"]=riv; out["_field_finding"]=FIELD_FINDING
+    print("\n  FIELD:", FIELD_FINDING)
     json.dump(out, open("vcell_audit_results.json","w",encoding="utf-8"), ensure_ascii=False, indent=2)
     print("\n[written] vcell_audit_results.json")
     return out
@@ -132,6 +170,11 @@ def selftest():
     assert r["evidence_ceiling"]=="machine_checked"
     print(f"PASS selftest3 CellGemma 点估计 {r['point_estimate_beats']}/{r['n_splits']} 超基线，"
           f"但 {r['fragile_within_noise']} 个在噪声内 → {r['kill']}")
+    # 4) 对手：TxPert(0.308<0.327) → BELOW_MEANSHIFT；scGPT 无 per-model → NOT-AUDITABLE；覆盖率<32 → 标注混淆
+    assert audit_rival("TxPert", RIVALS["TxPert"])["verdict"]=="BELOW_MEANSHIFT_BASELINE"
+    assert audit_rival("scGPT", RIVALS["scGPT"])["verdict"]=="NOT-AUDITABLE"
+    assert "COVERAGE-CONFOUNDED(30/32, 非匹配榜)" in audit_rival("TxPert", RIVALS["TxPert"])["flags"]
+    print("PASS selftest4 对手横向：低于基线/不可审/覆盖率混淆 均正确标注")
     print("\nALL_PASS = True"); return 0
 
 if __name__=="__main__":
