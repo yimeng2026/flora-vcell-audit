@@ -223,5 +223,197 @@
       "evidence_ceiling": "machine_checked",
       "caveat": "宽表列合并，CG=首值/MS=末三之一(UB前)，逐值需对 PDF 复核"
     }
+  },
+  "_all19": {
+    "Pearson_Delta": {
+      "metric": "Pearson_Delta",
+      "direction": "higher",
+      "verdict": "STRONG_ABOVE_BASELINE",
+      "beats_MS": "32/32",
+      "mean_advantage": 0.1408,
+      "below_MS_splits": 0,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEG_R2_k10": {
+      "metric": "DEG_R2_k10",
+      "direction": "higher",
+      "verdict": "MODEST_ABOVE_BASELINE",
+      "beats_MS": "24/32",
+      "mean_advantage": 0.0287,
+      "below_MS_splits": 8,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEG_R2_k20": {
+      "metric": "DEG_R2_k20",
+      "direction": "higher",
+      "verdict": "MODEST_ABOVE_BASELINE",
+      "beats_MS": "23/32",
+      "mean_advantage": 0.0233,
+      "below_MS_splits": 9,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEG_R2_k50": {
+      "metric": "DEG_R2_k50",
+      "direction": "higher",
+      "verdict": "MODEST_ABOVE_BASELINE",
+      "beats_MS": "23/32",
+      "mean_advantage": 0.0159,
+      "below_MS_splits": 9,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEG_R2_k100": {
+      "metric": "DEG_R2_k100",
+      "direction": "higher",
+      "verdict": "MODEST_ABOVE_BASELINE",
+      "beats_MS": "23/32",
+      "mean_advantage": 0.0114,
+      "below_MS_splits": 9,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEoverlap_n50": {
+      "metric": "DEoverlap_n50",
+      "direction": "higher",
+      "verdict": "MODEST_ABOVE_BASELINE",
+      "beats_MS": "21/32",
+      "mean_advantage": 0.0113,
+      "below_MS_splits": 11,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEoverlap_n100": {
+      "metric": "DEoverlap_n100",
+      "direction": "higher",
+      "verdict": "MARGINAL_ABOVE_BASELINE",
+      "beats_MS": "21/32",
+      "mean_advantage": 0.0065,
+      "below_MS_splits": 11,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEoverlap_n200": {
+      "metric": "DEoverlap_n200",
+      "direction": "higher",
+      "verdict": "MARGINAL_ABOVE_BASELINE",
+      "beats_MS": "21/32",
+      "mean_advantage": 0.004,
+      "below_MS_splits": 11,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEoverlap_n500": {
+      "metric": "DEoverlap_n500",
+      "direction": "higher",
+      "verdict": "MARGINAL_ABOVE_BASELINE",
+      "beats_MS": "19/32",
+      "mean_advantage": 0.0009,
+      "below_MS_splits": 13,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEoverlap_nN": {
+      "metric": "DEoverlap_nN",
+      "direction": "higher",
+      "verdict": "MARGINAL_ABOVE_BASELINE",
+      "beats_MS": "17/32",
+      "mean_advantage": 0.0013,
+      "below_MS_splits": 15,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "PR_AUC": {
+      "metric": "PR_AUC",
+      "direction": "higher",
+      "verdict": "MARGINAL_ABOVE_BASELINE",
+      "beats_MS": "20/32",
+      "mean_advantage": 0.0049,
+      "below_MS_splits": 12,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "ROC_AUC": {
+      "metric": "ROC_AUC",
+      "direction": "higher",
+      "verdict": "MODEST_ABOVE_BASELINE",
+      "beats_MS": "23/32",
+      "mean_advantage": 0.0135,
+      "below_MS_splits": 9,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DE_direction_match": {
+      "metric": "DE_direction_match",
+      "direction": "higher",
+      "verdict": "STRONG_ABOVE_BASELINE",
+      "beats_MS": "31/32",
+      "mean_advantage": 0.103,
+      "below_MS_splits": 1,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DE_sig_recall": {
+      "metric": "DE_sig_recall",
+      "direction": "higher",
+      "verdict": "STRONG_ABOVE_BASELINE",
+      "beats_MS": "30/32",
+      "mean_advantage": 0.1363,
+      "below_MS_splits": 2,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DE_Spearman_LFC": {
+      "metric": "DE_Spearman_LFC",
+      "direction": "higher",
+      "verdict": "STRONG_ABOVE_BASELINE",
+      "beats_MS": "31/32",
+      "mean_advantage": 0.1951,
+      "below_MS_splits": 1,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEG_MMD_k20": {
+      "metric": "DEG_MMD_k20",
+      "direction": "lower",
+      "verdict": "STRONG_ABOVE_BASELINE",
+      "beats_MS": "24/32",
+      "mean_advantage": 0.0516,
+      "below_MS_splits": 8,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "DEG_MMD_k100": {
+      "metric": "DEG_MMD_k100",
+      "direction": "lower",
+      "verdict": "MODEST_ABOVE_BASELINE",
+      "beats_MS": "26/32",
+      "mean_advantage": 0.0347,
+      "below_MS_splits": 6,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "W1_DEG_k20": {
+      "metric": "W1_DEG_k20",
+      "direction": "lower",
+      "verdict": "STRONG_ABOVE_BASELINE",
+      "beats_MS": "27/32",
+      "mean_advantage": 0.3157,
+      "below_MS_splits": 5,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    },
+    "W1_DEG_k100": {
+      "metric": "W1_DEG_k100",
+      "direction": "lower",
+      "verdict": "STRONG_ABOVE_BASELINE",
+      "beats_MS": "20/32",
+      "mean_advantage": 0.5658,
+      "below_MS_splits": 12,
+      "evidence_ceiling": "machine_checked",
+      "axis": "vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"
+    }
   }
 }
