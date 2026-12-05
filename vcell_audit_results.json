@@ -97,5 +97,102 @@
     "primary_pdf_correction": "C2S-Scale 27B 属'低于 mean-shift 的 7 个'之一（条形图名字↔值映射不可靠，正文为准）",
     "only_cellgemma_and_rhaister_surpass_meanshift": true,
     "cellgemma_wins_30_of_32_vs_MLPResidual": true
+  },
+  "_matched_a9": {
+    "CellGemma": {
+      "model": "CellGemma",
+      "verdict": "ABOVE_MEANSHIFT_AVG",
+      "covered": 32,
+      "beats_MS": 32,
+      "mean_excess": 0.1408,
+      "flags": [],
+      "evidence_ceiling": "machine_checked"
+    },
+    "Rhaister": {
+      "model": "Rhaister",
+      "verdict": "ABOVE_MEANSHIFT_AVG",
+      "covered": 13,
+      "beats_MS": 12,
+      "mean_excess": 0.0465,
+      "flags": [
+        "COVERAGE-CONFOUNDED(13/32)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    },
+    "TxPert": {
+      "model": "TxPert",
+      "verdict": "BELOW_MEANSHIFT_AVG",
+      "covered": 30,
+      "beats_MS": 10,
+      "mean_excess": -0.0284,
+      "flags": [
+        "COVERAGE-CONFOUNDED(30/32)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    },
+    "MLP": {
+      "model": "MLP",
+      "verdict": "BELOW_MEANSHIFT_AVG",
+      "covered": 30,
+      "beats_MS": 5,
+      "mean_excess": -0.1194,
+      "flags": [
+        "COVERAGE-CONFOUNDED(30/32)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    },
+    "C2S-Scale": {
+      "model": "C2S-Scale",
+      "verdict": "BELOW_MEANSHIFT_AVG",
+      "covered": 32,
+      "beats_MS": 6,
+      "mean_excess": -0.1476,
+      "flags": [],
+      "evidence_ceiling": "machine_checked"
+    },
+    "STATE-SE": {
+      "model": "STATE-SE",
+      "verdict": "BELOW_MEANSHIFT_AVG",
+      "covered": 11,
+      "beats_MS": 1,
+      "mean_excess": -0.0999,
+      "flags": [
+        "COVERAGE-CONFOUNDED(11/32)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    },
+    "GEARS": {
+      "model": "GEARS",
+      "verdict": "BELOW_ON_ALL_COVERED",
+      "covered": 16,
+      "beats_MS": 0,
+      "mean_excess": -0.124,
+      "flags": [
+        "COVERAGE-CONFOUNDED(16/32)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    },
+    "scGPT": {
+      "model": "scGPT",
+      "verdict": "BELOW_ON_ALL_COVERED",
+      "covered": 16,
+      "beats_MS": 0,
+      "mean_excess": -0.2442,
+      "flags": [
+        "COVERAGE-CONFOUNDED(16/32)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    },
+    "Tx1-3B": {
+      "model": "Tx1-3B",
+      "verdict": "BELOW_ON_ALL_COVERED",
+      "covered": 11,
+      "beats_MS": 0,
+      "mean_excess": -0.1016,
+      "flags": [
+        "COVERAGE-CONFOUNDED(11/32)"
+      ],
+      "evidence_ceiling": "machine_checked"
+    }
   }
 }
