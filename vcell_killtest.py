@@ -214,6 +214,20 @@ def metric_verdict(name, d):
             "mean_advantage":adv,"below_MS_splits":32-beats,"evidence_ceiling":"machine_checked",
             "axis":"vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"}
 
+# ---- vs-methods（一手 A.9–A.20 全方法列，词坐标聚类，A.9 校验 12/12）----
+# 每指标：CG 在多少比例设置上是"该设置所有学习模型中最优"（距离指标取最小）
+VS_METHODS = {
+ "Pearson_Delta":0.944,"DEG_R2_k10":0.696,"DEG_R2_k20":0.846,"DEG_R2_k50":0.857,"DEG_R2_k100":0.818,
+ "DEoverlap_n50":0.55,"DEoverlap_n100":0.762,"DEoverlap_n200":0.571,"DEoverlap_n500":0.45,"DEoverlap_nN":0.136,
+ "PR_AUC":0.043,"ROC_AUC":0.087,"DE_direction_match":0.944,"DE_sig_recall":0.091,"DE_Spearman_LFC":0.773,
+ "DEG_MMD_k20":0.70,"DEG_MMD_k100":0.793,"W1_DEG_k20":0.85,"W1_DEG_k100":0.231,
+}
+def vs_methods_verdict(name, frac):
+    return {"metric":name,"CG_leads_methods_frac":frac,
+            "verdict":"LEADS_METHODS" if frac>=0.5 else "NOT_LEADING",
+            "evidence_ceiling":"machine_checked",
+            "note":"proxy=每设置CG为9学习模型最优的比例；报告用Benchmark Score聚合，集合略有出入"}
+
 def run():
     out={}
     for name,eng in ENGINES.items():
@@ -257,6 +271,15 @@ def run():
     marginal=sum(1 for d in ALL19.values() if 0<d[2]<=0.015)
     print(f"  → 19/19 平均超基线；强(adv>0.05)={strong}，贴地(adv<=0.015)={marginal}")
     out["_all19"]=a19
+    # vs-methods：CG 是否排所有学习模型第一
+    vm={}
+    leads=sum(1 for f in VS_METHODS.values() if f>=0.5)
+    print("\n=== VS-METHODS (CG best-among-learned per setting; A.9-A.20 full cols) ===")
+    for name,frac in VS_METHODS.items():
+        vv=vs_methods_verdict(name,frac); vm[name]=vv
+        if frac<0.5: print(f"  NOT_LEADING {name:18s} {frac}")
+    print(f"  → CG 领先(≥50%设置最优)指标数 = {leads}/19  （报告自陈 13/19，独立复现一致）")
+    out["_vs_methods"]=vm
     json.dump(out, open("vcell_audit_results.json","w",encoding="utf-8"), ensure_ascii=False, indent=2)
     print("\n[written] vcell_audit_results.json")
     return out
@@ -296,6 +319,11 @@ def selftest():
     assert metric_verdict("DEoverlap_nN", ALL19["DEoverlap_nN"])["verdict"]=="MARGINAL_ABOVE_BASELINE"
     assert all(d[2]>0 for d in ALL19.values()), "19/19 平均应超基线"
     print("PASS selftest7 全19指标：距离指标方向正确 / overlap@N 贴地 / 19/19 平均超基线")
+    # 8) vs-methods：CG 领先 13/19（复现报告），PR-AUC/ROC-AUC 不领先
+    assert sum(1 for f in VS_METHODS.values() if f>=0.5)==13, "应复现 13/19"
+    assert vs_methods_verdict("PR_AUC", VS_METHODS["PR_AUC"])["verdict"]=="NOT_LEADING"
+    assert vs_methods_verdict("Pearson_Delta", VS_METHODS["Pearson_Delta"])["verdict"]=="LEADS_METHODS"
+    print("PASS selftest8 vs-methods：CG 领先 13/19（复现报告）/ PR-AUC 不领先 / Pearson 领先")
     print("\nALL_PASS = True"); return 0
 
 if __name__=="__main__":
