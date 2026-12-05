@@ -1,0 +1,59 @@
+{
+  "n_settings": 32,
+  "per_method": {
+    "CG": {
+      "covered": 32,
+      "beats_MS": 32,
+      "mean_excess": 0.1408,
+      "above_MS_on_avg": true
+    },
+    "TxPert": {
+      "covered": 30,
+      "beats_MS": 10,
+      "mean_excess": -0.0284,
+      "above_MS_on_avg": false
+    },
+    "GEARS": {
+      "covered": 16,
+      "beats_MS": 0,
+      "mean_excess": -0.124,
+      "above_MS_on_avg": false
+    },
+    "scGPT": {
+      "covered": 16,
+      "beats_MS": 0,
+      "mean_excess": -0.2442,
+      "above_MS_on_avg": false
+    },
+    "Tx1-3B": {
+      "covered": 11,
+      "beats_MS": 0,
+      "mean_excess": -0.1016,
+      "above_MS_on_avg": false
+    },
+    "SE600M": {
+      "covered": 11,
+      "beats_MS": 1,
+      "mean_excess": -0.0999,
+      "above_MS_on_avg": false
+    },
+    "Rhaister": {
+      "covered": 13,
+      "beats_MS": 12,
+      "mean_excess": 0.0465,
+      "above_MS_on_avg": true
+    },
+    "MLP": {
+      "covered": 30,
+      "beats_MS": 5,
+      "mean_excess": -0.1194,
+      "above_MS_on_avg": false
+    },
+    "C2S": {
+      "covered": 32,
+      "beats_MS": 6,
+      "mean_excess": -0.1476,
+      "above_MS_on_avg": false
+    }
+  }
+}
