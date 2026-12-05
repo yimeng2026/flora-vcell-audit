@@ -192,6 +192,28 @@ def crossmetric_verdict(label, d):
             "evidence_ceiling":"machine_checked",
             "caveat":"宽表列合并，CG=首值/MS=末三之一(UB前)，逐值需对 PDF 复核"}
 
+# ---- 全 19 指标 CG-vs-mean-shift（一手 A.9–A.20；距离指标按方向处理）----
+# (name, direction, beats_MS_of_32, mean_advantage)
+ALL19 = {
+ "Pearson_Delta":("higher",32,0.1408),"DEG_R2_k10":("higher",24,0.0287),"DEG_R2_k20":("higher",23,0.0233),
+ "DEG_R2_k50":("higher",23,0.0159),"DEG_R2_k100":("higher",23,0.0114),
+ "DEoverlap_n50":("higher",21,0.0113),"DEoverlap_n100":("higher",21,0.0065),"DEoverlap_n200":("higher",21,0.0040),
+ "DEoverlap_n500":("higher",19,0.0009),"DEoverlap_nN":("higher",17,0.0013),
+ "PR_AUC":("higher",20,0.0049),"ROC_AUC":("higher",23,0.0135),
+ "DE_direction_match":("higher",31,0.1030),"DE_sig_recall":("higher",30,0.1363),"DE_Spearman_LFC":("higher",31,0.1951),
+ "DEG_MMD_k20":("lower",24,0.0516),"DEG_MMD_k100":("lower",26,0.0347),
+ "W1_DEG_k20":("lower",27,0.3157),"W1_DEG_k100":("lower",20,0.5658),
+}
+def metric_verdict(name, d):
+    direc,beats,adv = d
+    if adv>0.05: v="STRONG_ABOVE_BASELINE"
+    elif adv>0.01: v="MODEST_ABOVE_BASELINE"
+    elif adv>0: v="MARGINAL_ABOVE_BASELINE"
+    else: v="BELOW_BASELINE"
+    return {"metric":name,"direction":direc,"verdict":v,"beats_MS":f"{beats}/32",
+            "mean_advantage":adv,"below_MS_splits":32-beats,"evidence_ceiling":"machine_checked",
+            "axis":"vs_mean-shift_baseline（≠报告'vs其他模型排第一'）"}
+
 def run():
     out={}
     for name,eng in ENGINES.items():
@@ -225,6 +247,16 @@ def run():
         cv=crossmetric_verdict(label,d); cm[label]=cv
         print(f"  {label:20s} {cv['verdict']:32s} beats_MS={cv['CG_beats_MS']} mean_excess={cv['mean_excess']:+.3f} below={cv['CG_below_MS_splits']}")
     out["_crossmetric"]=cm
+    # 全 19 指标
+    a19={}
+    print("\n=== ALL-19 METRICS (CG vs mean-shift, direction-aware) ===")
+    for name,d in ALL19.items():
+        mv=metric_verdict(name,d); a19[name]=mv
+        print(f"  {name:18s} {d[0]:6s} {mv['verdict']:24s} beats={mv['beats_MS']} mean_adv={mv['mean_advantage']:+.4f} below={mv['below_MS_splits']}")
+    strong=sum(1 for d in ALL19.values() if d[2]>0.05)
+    marginal=sum(1 for d in ALL19.values() if 0<d[2]<=0.015)
+    print(f"  → 19/19 平均超基线；强(adv>0.05)={strong}，贴地(adv<=0.015)={marginal}")
+    out["_all19"]=a19
     json.dump(out, open("vcell_audit_results.json","w",encoding="utf-8"), ensure_ascii=False, indent=2)
     print("\n[written] vcell_audit_results.json")
     return out
@@ -259,6 +291,11 @@ def selftest():
     assert crossmetric_verdict("Pearson_Delta(A.9)", CROSSMETRIC["Pearson_Delta(A.9)"])["verdict"]=="DOMINANT_ON_METRIC"
     assert crossmetric_verdict("ROC_AUC(A.13)", CROSSMETRIC["ROC_AUC(A.13)"])["verdict"]=="MARGIN_SHRINKS_INVERTS_ON_SUBSET"
     print("PASS selftest6 跨指标：Pearson完胜 / ROC-AUC缩水且子集翻转（指标特定性）")
+    # 7) 全19指标：距离指标(W1)按方向判为高于基线；overlap@N 贴地
+    assert metric_verdict("W1_DEG_k100", ALL19["W1_DEG_k100"])["verdict"]=="STRONG_ABOVE_BASELINE"
+    assert metric_verdict("DEoverlap_nN", ALL19["DEoverlap_nN"])["verdict"]=="MARGINAL_ABOVE_BASELINE"
+    assert all(d[2]>0 for d in ALL19.values()), "19/19 平均应超基线"
+    print("PASS selftest7 全19指标：距离指标方向正确 / overlap@N 贴地 / 19/19 平均超基线")
     print("\nALL_PASS = True"); return 0
 
 if __name__=="__main__":
