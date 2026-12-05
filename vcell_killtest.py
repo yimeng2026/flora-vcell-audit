@@ -145,6 +145,33 @@ def audit_rival(name, rv):
     v = "BELOW_MEANSHIFT_BASELINE" if rv["recovery"] < rv.get("mean_shift",0.327) else "ABOVE_BASELINE"
     return {"rival":name,"verdict":v,"recovery":rv["recovery"],"flags":flags,"evidence_ceiling":"machine_checked"}
 
+# ---- 一手 Table A.9（pdfplumber 结构化抽取，列对齐）：逐方法 per-split 超 mean-shift 匹配统计 ----
+# covered=有数值的设置数(·/–记缺)；beats_MS=其中超 mean-shift 的数；mean_excess=对 mean-shift 平均超额
+MATCHED = {
+ "CellGemma":   {"covered":32,"beats_MS":32,"mean_excess":0.1408},
+ "Rhaister":    {"covered":13,"beats_MS":12,"mean_excess":0.0465},
+ "TxPert":      {"covered":30,"beats_MS":10,"mean_excess":-0.0284},
+ "MLP":         {"covered":30,"beats_MS":5,"mean_excess":-0.1194},
+ "C2S-Scale":   {"covered":32,"beats_MS":6,"mean_excess":-0.1476},
+ "STATE-SE":    {"covered":11,"beats_MS":1,"mean_excess":-0.0999},
+ "GEARS":       {"covered":16,"beats_MS":0,"mean_excess":-0.1240},
+ "scGPT":       {"covered":16,"beats_MS":0,"mean_excess":-0.2442},
+ "Tx1-3B":      {"covered":11,"beats_MS":0,"mean_excess":-0.1016},
+}
+
+def matched_verdict(name, d):
+    flags=[]
+    if d["covered"] < 32:
+        flags.append(f"COVERAGE-CONFOUNDED({d['covered']}/32)")
+    if d["mean_excess"] > 0:
+        v = "ABOVE_MEANSHIFT_AVG"
+    elif d["beats_MS"] == 0:
+        v = "BELOW_ON_ALL_COVERED"
+    else:
+        v = "BELOW_MEANSHIFT_AVG"
+    return {"model":name,"verdict":v,"covered":d["covered"],"beats_MS":d["beats_MS"],
+            "mean_excess":d["mean_excess"],"flags":flags,"evidence_ceiling":"machine_checked"}
+
 def run():
     out={}
     for name,eng in ENGINES.items():
@@ -164,6 +191,13 @@ def run():
         print(f"  {name:16s} {a['verdict']:32s} {a['flags']}")
     out["_rivals"]=riv; out["_field_finding"]=FIELD_FINDING
     print("\n  FIELD:", FIELD_FINDING)
+    # 一手 Table A.9 匹配 per-split 裁决
+    mat={}
+    print("\n=== MATCHED per-split (Table A.9, pdfplumber) ===")
+    for name,d in MATCHED.items():
+        mv=matched_verdict(name,d); mat[name]=mv
+        print(f"  {name:11s} {mv['verdict']:20s} covered={mv['covered']:2d}/32 beats_MS={mv['beats_MS']:2d} mean_excess={mv['mean_excess']:+.4f} {mv['flags']}")
+    out["_matched_a9"]=mat
     json.dump(out, open("vcell_audit_results.json","w",encoding="utf-8"), ensure_ascii=False, indent=2)
     print("\n[written] vcell_audit_results.json")
     return out
@@ -189,6 +223,11 @@ def selftest():
     assert audit_rival("scGPT", RIVALS["scGPT"])["verdict"]=="BELOW_MEANSHIFT_BASELINE (aggregate)"
     assert "COVERAGE-CONFOUNDED(30/32, 非匹配榜)" in audit_rival("TxPert", RIVALS["TxPert"])["flags"]
     print("PASS selftest4 对手横向：低于基线(具体/总体)/覆盖率混淆 均正确标注")
+    # 5) 一手 Table A.9 匹配裁决：CellGemma 高于均值；C2S-Scale 纠正为低于均值；scGPT 覆盖内全败
+    assert matched_verdict("CellGemma", MATCHED["CellGemma"])["verdict"]=="ABOVE_MEANSHIFT_AVG"
+    assert matched_verdict("C2S-Scale", MATCHED["C2S-Scale"])["verdict"]=="BELOW_MEANSHIFT_AVG"
+    assert matched_verdict("scGPT", MATCHED["scGPT"])["verdict"]=="BELOW_ON_ALL_COVERED"
+    print("PASS selftest5 Table A.9 匹配裁决：CG高于均值 / C2S纠正为低于均值 / scGPT覆盖内全败")
     print("\nALL_PASS = True"); return 0
 
 if __name__=="__main__":
