@@ -1,0 +1,118 @@
+{
+  "DEG_R2_k10": {
+    "n": 32,
+    "CG_beats_MS": 24,
+    "CG_mean_excess_over_MS": 0.0287,
+    "CG_below_MS_splits": [
+      [
+        "ci EmeraldBay",
+        "Unseenpert./cell",
+        0.875,
+        0.88
+      ],
+      [
+        "",
+        "Unseenmechanism",
+        0.807,
+        0.857
+      ],
+      [
+        "ParsePBMC",
+        "Unseenpert./cell",
+        0.836,
+        0.879
+      ],
+      [
+        "",
+        "Unseenpert.",
+        0.814,
+        0.823
+      ],
+      [
+        "DongPBMC",
+        "Unseenpert./cell",
+        0.798,
+        0.894
+      ],
+      [
+        "",
+        "Unseendonor",
+        0.881,
+        0.9
+      ],
+      [
+        "",
+        "Unseencelltype",
+        0.871,
+        0.953
+      ],
+      [
+        "nil",
+        "Crossstudy",
+        0.201,
+        0.274
+      ]
+    ]
+  },
+  "ROC_AUC": {
+    "n": 32,
+    "CG_beats_MS": 23,
+    "CG_mean_excess_over_MS": 0.0135,
+    "CG_below_MS_splits": [
+      [
+        "Tahoe-100M",
+        "Unseenpert./cell",
+        0.493,
+        0.573
+      ],
+      [
+        "ci EmeraldBay",
+        "Unseenpert./cell",
+        0.548,
+        0.57
+      ],
+      [
+        "",
+        "Unseencellline",
+        0.595,
+        0.621
+      ],
+      [
+        "",
+        "Onegeneseen",
+        0.546,
+        0.585
+      ],
+      [
+        "ni",
+        "Unseendonor",
+        0.442,
+        0.523
+      ],
+      [
+        "DongPBMC",
+        "Unseenpert./cell",
+        0.491,
+        0.525
+      ],
+      [
+        "",
+        "Unseendonor",
+        0.519,
+        0.571
+      ],
+      [
+        "la TISCH2",
+        "Withinstudy",
+        0.391,
+        0.489
+      ],
+      [
+        "nil",
+        "Crossstudy",
+        0.402,
+        0.492
+      ]
+    ]
+  }
+}
