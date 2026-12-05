@@ -38,6 +38,16 @@
 - **监管/循证刚需**：虚拟细胞要进药审/器械，第一需求是"第三方判别力与失效边界评估"——正是 RIA/INSPECT-SR 那条线，我们已在做。
 - **合规**：Apache 2.0 允许商用二次开发（保留 NOTICE）；Arc State 代码"仅限非商业"→ 我们只把它当**评测对象**引用其公开数字，不集成其受限代码，避开许可证污染。
 
+## 6. 一手数据审计结论（2026-12-05，来自官方模型卡，非新闻）
+拉 `google/cellgemma-e4b` 模型卡（Apache-2.0）的 **32 个留出 split**（Pearson Δ ± SE）跑 `vcell_killtest.py`：
+- **点估计：32/32 全部超 mean-shift 基线**（与官方"32 项全超"一致）。
+- **统计分层（± 当 SE，z=超额/合并SE，预注册 z≥1.96 为稳健）：24/32 稳健、8/32 落在 ~2 SE 噪声内**：
+  Dong 全部 4 档（±0.06–0.11，z=0.35–1.41）、Norman/One Gene Seen(z=1.06)、Norman/Both Genes Unseen(z=1.2)、L1000/Unseen Cell Line(z=1.41)、Parse/Unseen Donor(z=1.79)。
+- **裁决：`SURVIVES_WITH_FRAGILE`，证据封顶 `machine_checked`**（作者自报聚合 + 我方统计再处理；± 若实为 95%CI/SD 则 z 变，需逐细胞重跑确认）。
+- **诚实表述应改为**："32/32 点估计超基线，其中 24/32 统计稳健"——而非无保留的"全部超基线"。
+- **对手（TxPert/GEARS/scGPT/STATE/Tx1-3B/C2S-Scale）不在模型卡表内**，仅 composite → `NOT-AUDITABLE`；要逐轴审需报告 PDF（15MB）或各家 repo。
+- CC0 全景清单实拉 `exports/models.csv`（255KB，183 模型）作结构化底座。
+
 ## 5. 明确不做
 - 不把别人权重/代码扒进仓冒充原创（=抹除/偷换，且违反 Arc 非商业条款）。
 - 不宣称"我们造了个更强的虚拟细胞模型"——那是我们判过的越界。
