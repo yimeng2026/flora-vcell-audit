@@ -2,42 +2,32 @@
   "CellGemma-E4B": {
     "engine": "CellGemma-E4B",
     "license": "Apache-2.0",
-    "source": "DeepMind 2026-12 report (published held-out Pearson Δ vs mean-shift)",
-    "composite": 0.426,
-    "n_splits": 4,
-    "sign_consistency": 1.0,
-    "per_split_excess": {
-      "tahoe/unseen_perturbation": 0.3,
-      "tahoe/unseen_cell_line": 0.14,
-      "norman/both_genes_seen": 0.21,
-      "tisch/cross_study": 0.23
-    },
-    "metric_weight": {
-      "hard_mean_excess": 0.2233,
-      "easy_mean_excess": 0.21,
-      "ranking_robust_on_hard": true
-    },
-    "kill": "SURVIVES",
-    "why": "全部公布留出轴稳定超 mean-shift 基线",
+    "source": "google/cellgemma-e4b model card (Apache-2.0), 32 held-out splits, Pearson Δ ± SE",
+    "n_splits": 32,
+    "point_estimate_beats": 32,
+    "statistically_robust_beats": 24,
+    "fragile_within_noise": 8,
+    "negative": 0,
+    "fragile_splits": [
+      "L1000/Unseen Cell Line (Δ=0.02, z=1.41)",
+      "Parse/Unseen Donor (Δ=0.04, z=1.79)",
+      "Dong/Unseen Pert./Cell (Δ=0.17, z=1.14)",
+      "Dong/Unseen Perturbation (Δ=0.11, z=1.3)",
+      "Dong/Unseen Donor (Δ=0.11, z=1.41)",
+      "Dong/Unseen Cell Type (Δ=0.03, z=0.35)",
+      "Norman/One Gene Seen (Δ=0.03, z=1.06)",
+      "Norman/Both Genes Unseen (Δ=0.07, z=1.2)"
+    ],
+    "kill": "SURVIVES_WITH_FRAGILE",
     "evidence_ceiling": "machine_checked",
-    "note": "Pearson Δ vs mean-shift；matched-random-null 逐细胞置换待公开 checkpoint 重跑"
+    "assumption": "卡片 ± 当作 SE；若为 95%CI/SD 则 z 变，结论需重跑原始数据确认",
+    "note": "作者自报聚合指标 + 我方统计再处理；matched-random-null 逐细胞置换待 checkpoint 重跑"
   },
   "TxPert": {
     "engine": "TxPert",
     "license": "unknown",
-    "source": "rival composite only (self-reported)",
-    "composite": 0.25,
-    "n_splits": 0,
-    "sign_consistency": null,
-    "per_split_excess": {},
-    "metric_weight": {
-      "hard_mean_excess": null,
-      "easy_mean_excess": null,
-      "ranking_robust_on_hard": false
-    },
     "kill": "NOT-AUDITABLE",
-    "why": "仅 composite，无逐留出轴可审",
-    "evidence_ceiling": "generated",
-    "note": "Pearson Δ vs mean-shift；matched-random-null 逐细胞置换待公开 checkpoint 重跑"
+    "why": "仅 composite，无逐 split 可审（需报告 PDF/各家 repo）",
+    "evidence_ceiling": "generated"
   }
 }
