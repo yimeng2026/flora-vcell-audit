@@ -43,6 +43,7 @@ L3 输出：breakpoints.json + 每引擎"超额信号/失效轴/权重敏感性/
 
 ## 6. 落地顺序（全面推进，但每步可核）
 1. ✅ 全景 + 许可证表（`LANDSCAPE.md`）
+1b. ✅ 一手数据审计（官方模型卡 32 splits）：CellGemma **SURVIVES_WITH_FRAGILE**（点估计 32/32 超基线，统计稳健 24/32，8/32 噪声内），封顶 machine_checked；对手仅 composite → NOT-AUDITABLE
 2. ✅ published-aggregates kill-test（`vcell_killtest.py`，已跑，CellGemma SURVIVES/machine_checked）
 3. ⏭ 建独立仓 `flora-vcell-audit`（或 FLORA 新分支）：把上述三件 + engine adapter 接口 + registry 条目 + Apache NOTICE 模板 + 六件套 README 落进去（新建仓已获授权，走 PR 不擅改 FLORA main）
 4. ⏭ numerically_reproduced：在 Colab/有 GPU 机器拉 cellgemma/scgpt 逐细胞重跑（**需你给 GPU 环境或授权云**，本机无 CUDA）
