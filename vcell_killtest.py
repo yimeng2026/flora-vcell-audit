@@ -172,6 +172,26 @@ def matched_verdict(name, d):
     return {"model":name,"verdict":v,"covered":d["covered"],"beats_MS":d["beats_MS"],
             "mean_excess":d["mean_excess"],"flags":flags,"evidence_ceiling":"machine_checked"}
 
+# ---- 跨指标：CellGemma vs mean-shift（一手 A.9/A.10/A.13，宽表列用"首=CG/末三=MS,UB,CC"启发式）----
+CROSSMETRIC = {
+ "Pearson_Delta(A.9)":  {"CG_beats_MS":32,"n":32,"mean_excess":0.141,"CG_below_MS":0},
+ "DEG_R2_k10(A.10)":    {"CG_beats_MS":24,"n":32,"mean_excess":0.029,"CG_below_MS":8},
+ "ROC_AUC(A.13)":       {"CG_beats_MS":23,"n":32,"mean_excess":0.014,"CG_below_MS":9},
+}
+def crossmetric_verdict(label, d):
+    if d["CG_below_MS"]==0 and d["mean_excess"]>0.05:
+        v="DOMINANT_ON_METRIC"
+    elif d["CG_below_MS"]>0 and d["mean_excess"]>0:
+        v="MARGIN_SHRINKS_INVERTS_ON_SUBSET"
+    elif d["mean_excess"]<=0:
+        v="BELOW_BASELINE_ON_METRIC"
+    else:
+        v="ABOVE_AVG"
+    return {"metric":label,"verdict":v,"CG_beats_MS":f"{d['CG_beats_MS']}/{d['n']}",
+            "mean_excess":d["mean_excess"],"CG_below_MS_splits":d["CG_below_MS"],
+            "evidence_ceiling":"machine_checked",
+            "caveat":"宽表列合并，CG=首值/MS=末三之一(UB前)，逐值需对 PDF 复核"}
+
 def run():
     out={}
     for name,eng in ENGINES.items():
@@ -198,6 +218,13 @@ def run():
         mv=matched_verdict(name,d); mat[name]=mv
         print(f"  {name:11s} {mv['verdict']:20s} covered={mv['covered']:2d}/32 beats_MS={mv['beats_MS']:2d} mean_excess={mv['mean_excess']:+.4f} {mv['flags']}")
     out["_matched_a9"]=mat
+    # 跨指标：CG 优势是否指标特定
+    cm={}
+    print("\n=== CROSS-METRIC (CellGemma vs mean-shift; A.9/A.10/A.13) ===")
+    for label,d in CROSSMETRIC.items():
+        cv=crossmetric_verdict(label,d); cm[label]=cv
+        print(f"  {label:20s} {cv['verdict']:32s} beats_MS={cv['CG_beats_MS']} mean_excess={cv['mean_excess']:+.3f} below={cv['CG_below_MS_splits']}")
+    out["_crossmetric"]=cm
     json.dump(out, open("vcell_audit_results.json","w",encoding="utf-8"), ensure_ascii=False, indent=2)
     print("\n[written] vcell_audit_results.json")
     return out
@@ -228,6 +255,10 @@ def selftest():
     assert matched_verdict("C2S-Scale", MATCHED["C2S-Scale"])["verdict"]=="BELOW_MEANSHIFT_AVG"
     assert matched_verdict("scGPT", MATCHED["scGPT"])["verdict"]=="BELOW_ON_ALL_COVERED"
     print("PASS selftest5 Table A.9 匹配裁决：CG高于均值 / C2S纠正为低于均值 / scGPT覆盖内全败")
+    # 6) 跨指标：Pearson Δ 完胜；ROC-AUC 优势缩水且在子集翻转
+    assert crossmetric_verdict("Pearson_Delta(A.9)", CROSSMETRIC["Pearson_Delta(A.9)"])["verdict"]=="DOMINANT_ON_METRIC"
+    assert crossmetric_verdict("ROC_AUC(A.13)", CROSSMETRIC["ROC_AUC(A.13)"])["verdict"]=="MARGIN_SHRINKS_INVERTS_ON_SUBSET"
+    print("PASS selftest6 跨指标：Pearson完胜 / ROC-AUC缩水且子集翻转（指标特定性）")
     print("\nALL_PASS = True"); return 0
 
 if __name__=="__main__":
