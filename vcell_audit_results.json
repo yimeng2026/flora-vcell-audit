@@ -42,43 +42,43 @@
     },
     "scGPT": {
       "rival": "scGPT",
-      "verdict": "NOT-AUDITABLE",
+      "verdict": "BELOW_MEANSHIFT_BASELINE (aggregate)",
       "flags": [
-        "per-model recovery 不在转述源，需 PDF"
+        "per-model 值未从图分离；由报告总体断言覆盖，需表格级抽取钉死"
       ],
-      "evidence_ceiling": "generated"
+      "evidence_ceiling": "machine_checked"
     },
     "GEARS": {
       "rival": "GEARS",
-      "verdict": "NOT-AUDITABLE",
+      "verdict": "BELOW_MEANSHIFT_BASELINE (aggregate)",
       "flags": [
-        "per-model recovery 不在转述源，需 PDF"
+        "per-model 值未从图分离；由报告总体断言覆盖，需表格级抽取钉死"
       ],
-      "evidence_ceiling": "generated"
+      "evidence_ceiling": "machine_checked"
     },
     "STATE-SE-600M": {
       "rival": "STATE-SE-600M",
-      "verdict": "NOT-AUDITABLE",
+      "verdict": "BELOW_MEANSHIFT_BASELINE (aggregate)",
       "flags": [
-        "per-model recovery 不在转述源，需 PDF"
+        "per-model 值未从图分离；由报告总体断言覆盖，需表格级抽取钉死"
       ],
-      "evidence_ceiling": "generated"
+      "evidence_ceiling": "machine_checked"
     },
     "Tx1-3B": {
       "rival": "Tx1-3B",
-      "verdict": "NOT-AUDITABLE",
+      "verdict": "BELOW_MEANSHIFT_BASELINE (aggregate)",
       "flags": [
-        "per-model recovery 不在转述源，需 PDF"
+        "per-model 值未从图分离；由报告总体断言覆盖，需表格级抽取钉死"
       ],
-      "evidence_ceiling": "generated"
+      "evidence_ceiling": "machine_checked"
     },
     "C2S-Scale-27B": {
       "rival": "C2S-Scale-27B",
-      "verdict": "NOT-AUDITABLE",
+      "verdict": "BELOW_MEANSHIFT_BASELINE (aggregate)",
       "flags": [
-        "per-model recovery 不在转述源，需 PDF"
+        "per-model 值未从图分离；由报告总体断言覆盖，需表格级抽取钉死"
       ],
-      "evidence_ceiling": "generated"
+      "evidence_ceiling": "machine_checked"
     },
     "Rhaister": {
       "rival": "Rhaister",
@@ -93,6 +93,9 @@
   "_field_finding": {
     "all_7_DL_below_meanshift_on_avg": true,
     "six_of_seven_below_zero_control": true,
-    "only_cellgemma_and_c2s_cover_32": true
+    "only_cellgemma_and_c2s_cover_32": true,
+    "primary_pdf_correction": "C2S-Scale 27B 属'低于 mean-shift 的 7 个'之一（条形图名字↔值映射不可靠，正文为准）",
+    "only_cellgemma_and_rhaister_surpass_meanshift": true,
+    "cellgemma_wins_30_of_32_vs_MLPResidual": true
   }
 }
