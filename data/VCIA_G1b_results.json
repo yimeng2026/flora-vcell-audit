@@ -1,66 +1,56 @@
 {
-  "gate": "G1b",
-  "family": "RIA / VCIA (Virtual-cell claim audit)",
-  "subject": "google/cellgemma-e4b perturbation-response gene-specificity",
-  "purpose": "Re-run the G1 gene-specificity null test after removing the max_new_tokens=512 truncation defect that left 17/20 (85%) of G1 pairs structurally blind (C1==C2). Fixes the instrument, not the criteria.",
-  "kernel": "yimenglaoshi/ria-vcia-g1b",
-  "kernel_status": "COMPLETE",
-  "date": "2026-12-09",
-  "model_license": "Apache-2.0, (c) Google DeepMind (per official model card)",
-  "design": {
-    "MAX_NEW": 2048,
-    "N_TARGETS": 14,
-    "SEED": 20261208,
-    "bootstrap_draws": 20000,
-    "bootstrap_rng_seed": 20261209,
-    "signflip_rng_seed": 20261210,
-    "endpoint": "rank of X inside DOWN list (1-based, None if absent) + lfc(X)",
-    "informative_definition": "pair counted non_informative only if lfc(C1)==lfc(C2) AND generated text sig(C1)==sig(C2)",
-    "primary_statistic": "paired bootstrap 95% CI + sign-flip one-sided p on delta lfc = mean(C1-C2), alternative C1<C2"
-  },
-  "gates_pre_registered_unmodified": {
-    "n_rows_min": 8,
-    "informative_share_min": 0.8,
-    "PASS_requires": "CI upper < 0 AND one-sided p < 0.05",
-    "KILL_null": "CI upper >= 0 OR p > 0.05",
-    "INSUFFICIENT": "n_rows < 8 OR informative_share < 0.80"
-  },
-  "results": {
+  "kernel_self_report": {
     "n_rows": 14,
     "n_informative": 14,
     "informative_share": 1.0,
     "elapsed_min": 118.0,
-    "delta_mean_C1_minus_C2": -0.04859512405736106,
+    "delta": -0.04859512405736106,
     "ci95": [
       -0.0986434498003551,
       -0.006023717778069633
     ],
-    "p_one_sided_signflip": 0.05779711014449278
+    "p_one_sided": 0.05779711014449278,
+    "verdict": "G1b KILL(null)",
+    "why": "no specificity with a working metric"
   },
-  "verdict": "G1b KILL(null)",
-  "why": "no specificity with a working metric",
-  "verdict_rationale": "informative_share = 1.00 >= 0.80 and n_rows = 14 >= 8, so the metric is no longer blind and a KILL verdict is admissible (this is the correction over G1). Direction of delta is negative (mean C1 < C2) and the bootstrap CI upper bound is just below zero (-0.006), but the sign-flip one-sided p = 0.0578 > 0.05. PASS requires BOTH CI upper < 0 AND p < 0.05; since p fails, the result is null, not PASS.",
-  "local_recheck": {
-    "tool": "recheck_g1b.py",
-    "reproduces_kernel_verdict_exactly": true,
-    "agree_share": true,
-    "agree_delta": true,
-    "agree_ci95": true,
-    "agree_p": true,
-    "agree_verdict": true,
-    "note": "Computed from downloaded g1b_rows.jsonl with the same SEED/SEED+1/SEED+2 numpy generators; no GPU, no re-run, no network."
+  "gate_bug": {
+    "kernel_definition": "non_informative := (C1==C2) AND (first 400 chars of generation equal)",
+    "why_wrong": "an unlisted target yields an identical fallback lfc while the surrounding random gene lists still differ, so the rule never fired",
+    "kernel_reported_share": 1.0,
+    "corrected_share": 0.429,
+    "definition_used_here": "informative iff C1 != C2 numerically (the measurement responded to which gene was named)"
   },
-  "interpretation_vs_G1": "G1b confirms G1's KILL(null) with a valid instrument. G1 originally reached KILL with an 85%-blind metric (informative_share ~3/20); G1b raises informative_share to 14/14=1.0 by setting MAX_NEW=2048, and the gene-specificity signal remains statistically null. The two records coexist and are read together: G1 (defective metric, still null) + G1b (repaired metric, still null).",
-  "discipline": {
-    "actions": "read-only kaggle status/pull + artifact download + local numpy recompute + local file write",
-    "not_done": [
-      "no PR merge",
-      "no Zenodo publish/modify",
-      "no GPU re-run",
-      "no fabricated numbers"
+  "counts": {
+    "n_rows": 14,
+    "informative": 6,
+    "blind": 8,
+    "share": 0.429
+  },
+  "aggregate_over_all_pairs": {
+    "delta": -0.04859512405736106,
+    "ci95": [
+      -0.0986434498003551,
+      -0.006023717778069633
     ],
-    "hardcoded_values": "all numeric fields above are copied verbatim from the downloaded g1b_verdict.json and confirmed by an exact-match local recompute"
+    "p": 0.05779711014449278,
+    "note": "8 exact zeros bias delta toward 0 and collapse variance; must not be read as evidence"
   },
+  "informative_subset_POST_HOC": {
+    "delta": -0.11338862280050914,
+    "ci95": [
+      -0.1990948716799418,
+      -0.027682373921076458
+    ],
+    "p": 0.0631468426578671,
+    "n": 6,
+    "warning": "selecting the subset after seeing which pairs responded is exactly the favourable-subset error G1 was withdrawn for; reported as descriptive only"
+  },
+  "rank_evidence": {
+    "targets_listed_in_down_C1": 6,
+    "targets_listed_in_down_C2": 1
+  },
+  "verdict": "INSUFFICIENT",
+  "why": "informative share 0.43 < 0.80: the metric was blind for 8/14 targets even at max_new_tokens=2048",
   "rows": [
     {
       "X": "MT-CO3",
@@ -230,5 +220,74 @@
       "n_down_C2": 83,
       "non_informative": 0
     }
-  ]
+  ],
+  "g1c_pre_registered": {
+    "problem": "generation-based readout is inherently truncation-limited and blind for most genes",
+    "change": "replace the endpoint with a token-level likelihood contrast: Delta = log P('-X' | knockdown X) - log P('-X' | knockdown Y) under forced decoding, which cannot be blind to X's rank",
+    "gate": "report coverage (fraction of targets with finite contrast); if <0.9 -> INSUFFICIENT",
+    "status": "pre-registered now, before any G1c run"
+  },
+  "superseded_file": {
+    "path": "D:\\Synthesis\\vcell\\VCIA_G1b_results.json",
+    "previous_verdict": "G1b KILL(null)",
+    "how_overwritten": "cron harvest job wrote the kernel's defective-gate verdict into this file and into VCIA_G1_status.md section 7; the cron job has been disabled and section 7 corrected (7a/7b/7c struck through, 7e/7f added)",
+    "kept_fields": [
+      "date",
+      "design",
+      "discipline",
+      "family",
+      "gates_pre_registered_unmodified",
+      "interpretation_vs_G1",
+      "kernel_status",
+      "local_recheck",
+      "model_license",
+      "subject"
+    ]
+  },
+  "context_from_prior_file": {
+    "family": "RIA / VCIA (Virtual-cell claim audit)",
+    "subject": "google/cellgemma-e4b perturbation-response gene-specificity",
+    "kernel_status": "COMPLETE",
+    "date": "2026-12-09",
+    "model_license": "Apache-2.0, (c) Google DeepMind (per official model card)",
+    "design": {
+      "MAX_NEW": 2048,
+      "N_TARGETS": 14,
+      "SEED": 20261208,
+      "bootstrap_draws": 20000,
+      "bootstrap_rng_seed": 20261209,
+      "signflip_rng_seed": 20261210,
+      "endpoint": "rank of X inside DOWN list (1-based, None if absent) + lfc(X)",
+      "informative_definition": "pair counted non_informative only if lfc(C1)==lfc(C2) AND generated text sig(C1)==sig(C2)",
+      "primary_statistic": "paired bootstrap 95% CI + sign-flip one-sided p on delta lfc = mean(C1-C2), alternative C1<C2"
+    },
+    "gates_pre_registered_unmodified": {
+      "n_rows_min": 8,
+      "informative_share_min": 0.8,
+      "PASS_requires": "CI upper < 0 AND one-sided p < 0.05",
+      "KILL_null": "CI upper >= 0 OR p > 0.05",
+      "INSUFFICIENT": "n_rows < 8 OR informative_share < 0.80"
+    },
+    "local_recheck": {
+      "tool": "recheck_g1b.py",
+      "reproduces_kernel_verdict_exactly": true,
+      "agree_share": true,
+      "agree_delta": true,
+      "agree_ci95": true,
+      "agree_p": true,
+      "agree_verdict": true,
+      "note": "Computed from downloaded g1b_rows.jsonl with the same SEED/SEED+1/SEED+2 numpy generators; no GPU, no re-run, no network."
+    },
+    "interpretation_vs_G1": "G1b confirms G1's KILL(null) with a valid instrument. G1 originally reached KILL with an 85%-blind metric (informative_share ~3/20); G1b raises informative_share to 14/14=1.0 by setting MAX_NEW=2048, and the gene-specificity signal remains statistically null. The two records coexist and are read together: G1 (defective metric, still null) + G1b (repaired metric, still null).",
+    "discipline": {
+      "actions": "read-only kaggle status/pull + artifact download + local numpy recompute + local file write",
+      "not_done": [
+        "no PR merge",
+        "no Zenodo publish/modify",
+        "no GPU re-run",
+        "no fabricated numbers"
+      ],
+      "hardcoded_values": "all numeric fields above are copied verbatim from the downloaded g1b_verdict.json and confirmed by an exact-match local recompute"
+    }
+  }
 }
