@@ -1,0 +1,124 @@
+{
+ "n_targets": 6,
+ "rows": [
+  {
+   "X": "MYC",
+   "Y": "PRKAR2B",
+   "C1": -0.1427,
+   "in_down_C1": 1,
+   "n_down_C1": 128,
+   "sec_C1": 88,
+   "C2": -0.1382,
+   "in_down_C2": 0,
+   "n_down_C2": 128,
+   "sec_C2": 88,
+   "C0": -0.1382,
+   "in_down_C0": 0,
+   "n_down_C0": 128,
+   "sec_C0": 86
+  },
+  {
+   "X": "GATA1",
+   "Y": "BTBD3",
+   "C1": 0.0227,
+   "in_down_C1": 0,
+   "n_down_C1": 128,
+   "sec_C1": 89,
+   "C2": 0.0227,
+   "in_down_C2": 0,
+   "n_down_C2": 55,
+   "sec_C2": 87,
+   "C0": 0.0227,
+   "in_down_C0": 0,
+   "n_down_C0": 128,
+   "sec_C0": 86
+  },
+  {
+   "X": "NPM1",
+   "Y": "PIH1D1",
+   "C1": -0.5312,
+   "in_down_C1": 1,
+   "n_down_C1": 128,
+   "sec_C1": 88,
+   "C2": -0.2429,
+   "in_down_C2": 1,
+   "n_down_C2": 128,
+   "sec_C2": 90,
+   "C0": -0.1856,
+   "in_down_C0": 0,
+   "n_down_C0": 128,
+   "sec_C0": 87
+  },
+  {
+   "X": "RPL12",
+   "Y": "DNAJA1",
+   "C1": -0.4376,
+   "in_down_C1": 1,
+   "n_down_C1": 128,
+   "sec_C1": 92,
+   "C2": -0.0833,
+   "in_down_C2": 0,
+   "n_down_C2": 128,
+   "sec_C2": 91,
+   "C0": -0.1287,
+   "in_down_C0": 1,
+   "n_down_C0": 128,
+   "sec_C0": 87
+  },
+  {
+   "X": "PAICS",
+   "Y": "H2AZ2",
+   "C1": -0.5843,
+   "in_down_C1": 1,
+   "n_down_C1": 128,
+   "sec_C1": 89,
+   "C2": -0.1288,
+   "in_down_C2": 1,
+   "n_down_C2": 128,
+   "sec_C2": 91,
+   "C0": -0.1538,
+   "in_down_C0": 0,
+   "n_down_C0": 128,
+   "sec_C0": 87
+  },
+  {
+   "X": "HSPD1",
+   "Y": "HSPA9",
+   "C1": -0.4972,
+   "in_down_C1": 1,
+   "n_down_C1": 128,
+   "sec_C1": 91,
+   "C2": -0.2197,
+   "in_down_C2": 0,
+   "n_down_C2": 128,
+   "sec_C2": 89,
+   "C0": -0.2243,
+   "in_down_C0": 1,
+   "n_down_C0": 128,
+   "sec_C0": 88
+  }
+ ],
+ "mean": {
+  "C1": -0.3617166666666667,
+  "C2": -0.1317,
+  "C0": -0.13464999999999996
+ },
+ "delta_mean": -0.23001666666666667,
+ "ci95": [
+  -0.36423333333333335,
+  -0.09505000000000001
+ ],
+ "perm_p": 0.031948402579871006,
+ "min_attainable_p": 0.015625,
+ "in_down": {
+  "C1": 5,
+  "C2": 2,
+  "C0": 2
+ },
+ "anomaly_flat_targets": [
+  "GATA1"
+ ],
+ "verdict": "G1 PASS",
+ "source": "kaggle yimenglaoshi/ria-cellgemma-g1-kill-test version 2 stdout",
+ "note": "GPU 任务已完成全部 18 次生成；原 kernel 仅在聚合行因 float(数组) 抛错，判定由本审计用同一批实测数值本地补算"
+}
