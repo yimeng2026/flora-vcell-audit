@@ -1,0 +1,14 @@
+{"X": "MT-CO3", "Y": "TRIM24", "decile": 5, "C1": -0.10368108749389648, "C2": 0.027061939239501953, "rank_C1": 179, "rank_C2": null, "n_down_C1": 511, "n_down_C2": 198, "non_informative": 0}
+{"X": "MAT2A", "Y": "STAU1", "decile": 4, "C1": -0.3317023515701294, "C2": -0.08201098442077637, "rank_C1": 89, "rank_C2": null, "n_down_C1": 509, "n_down_C2": 509, "non_informative": 0}
+{"X": "WDR18", "Y": "PIH1D1", "decile": 4, "C1": -0.563968300819397, "C2": -0.5812530517578125, "rank_C1": 1, "rank_C2": 31, "n_down_C1": 172, "n_down_C2": 512, "non_informative": 0}
+{"X": "ZMPSTE24", "Y": "TRAM1", "decile": 3, "C1": 0.004959404468536377, "C2": -0.010888636112213135, "rank_C1": 338, "rank_C2": null, "n_down_C1": 510, "n_down_C2": 355, "non_informative": 0}
+{"X": "RAD50", "Y": "ARL4A", "decile": 3, "C1": 0.010199308395385742, "C2": 0.010199308395385742, "rank_C1": null, "rank_C2": null, "n_down_C1": 69, "n_down_C2": 361, "non_informative": 0}
+{"X": "BMP2K", "Y": "HMGCR", "decile": 3, "C1": 0.03065323829650879, "C2": 0.03065323829650879, "rank_C1": null, "rank_C2": null, "n_down_C1": 78, "n_down_C2": 512, "non_informative": 0}
+{"X": "COMMD7", "Y": "NUP37", "decile": 3, "C1": 0.06705498695373535, "C2": 0.06705498695373535, "rank_C1": null, "rank_C2": null, "n_down_C1": 511, "n_down_C2": 366, "non_informative": 0}
+{"X": "LRP11", "Y": "WDR89", "decile": 2, "C1": 0.0023523569107055664, "C2": 0.0023523569107055664, "rank_C1": null, "rank_C2": null, "n_down_C1": 512, "n_down_C2": 134, "non_informative": 0}
+{"X": "DERL2", "Y": "BAZ2B", "decile": 2, "C1": 0.026706427335739136, "C2": 0.026706427335739136, "rank_C1": null, "rank_C2": null, "n_down_C1": 512, "n_down_C2": 510, "non_informative": 0}
+{"X": "SRBD1", "Y": "ATF2", "decile": 1, "C1": -0.24469058215618134, "C2": -0.013277247548103333, "rank_C1": 20, "rank_C2": null, "n_down_C1": 511, "n_down_C2": 507, "non_informative": 0}
+{"X": "COQ3", "Y": "GPCPD1", "decile": 1, "C1": -0.13677820563316345, "C2": -0.03516140580177307, "rank_C1": 166, "rank_C2": null, "n_down_C1": 510, "n_down_C2": 193, "non_informative": 0}
+{"X": "TMEM135", "Y": "RALGPS2", "decile": 1, "C1": 0.011994794011116028, "C2": 0.011994794011116028, "rank_C1": null, "rank_C2": null, "n_down_C1": 542, "n_down_C2": 345, "non_informative": 0}
+{"X": "EPN2", "Y": "ITPR1", "decile": 1, "C1": 0.005846992135047913, "C2": 0.005846992135047913, "rank_C1": null, "rank_C2": null, "n_down_C1": 477, "n_down_C2": 198, "non_informative": 0}
+{"X": "MAFIP", "Y": "ARIH1", "decile": 1, "C1": 0.003489851951599121, "C2": 0.003489851951599121, "rank_C1": null, "rank_C2": null, "n_down_C1": 511, "n_down_C2": 83, "non_informative": 0}
