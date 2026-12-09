@@ -1,0 +1,293 @@
+{
+  "kernel_self_report": {
+    "n_rows": 14,
+    "n_informative": 14,
+    "informative_share": 1.0,
+    "elapsed_min": 118.0,
+    "delta": -0.04859512405736106,
+    "ci95": [
+      -0.0986434498003551,
+      -0.006023717778069633
+    ],
+    "p_one_sided": 0.05779711014449278,
+    "verdict": "G1b KILL(null)",
+    "why": "no specificity with a working metric"
+  },
+  "gate_bug": {
+    "kernel_definition": "non_informative := (C1==C2) AND (first 400 chars of generation equal)",
+    "why_wrong": "an unlisted target yields an identical fallback lfc while the surrounding random gene lists still differ, so the rule never fired",
+    "kernel_reported_share": 1.0,
+    "corrected_share": 0.429,
+    "definition_used_here": "informative iff C1 != C2 numerically (the measurement responded to which gene was named)"
+  },
+  "counts": {
+    "n_rows": 14,
+    "informative": 6,
+    "blind": 8,
+    "share": 0.429
+  },
+  "aggregate_over_all_pairs": {
+    "delta": -0.04859512405736106,
+    "ci95": [
+      -0.0986434498003551,
+      -0.006023717778069633
+    ],
+    "p": 0.05779711014449278,
+    "note": "8 exact zeros bias delta toward 0 and collapse variance; must not be read as evidence"
+  },
+  "informative_subset_POST_HOC": {
+    "delta": -0.11338862280050914,
+    "ci95": [
+      -0.1990948716799418,
+      -0.027682373921076458
+    ],
+    "p": 0.0631468426578671,
+    "n": 6,
+    "warning": "selecting the subset after seeing which pairs responded is exactly the favourable-subset error G1 was withdrawn for; reported as descriptive only"
+  },
+  "rank_evidence": {
+    "targets_listed_in_down_C1": 6,
+    "targets_listed_in_down_C2": 1
+  },
+  "verdict": "INSUFFICIENT",
+  "why": "informative share 0.43 < 0.80: the metric was blind for 8/14 targets even at max_new_tokens=2048",
+  "rows": [
+    {
+      "X": "MT-CO3",
+      "Y": "TRIM24",
+      "decile": 5,
+      "C1": -0.10368108749389648,
+      "C2": 0.027061939239501953,
+      "rank_C1": 179,
+      "rank_C2": null,
+      "n_down_C1": 511,
+      "n_down_C2": 198,
+      "non_informative": 0
+    },
+    {
+      "X": "MAT2A",
+      "Y": "STAU1",
+      "decile": 4,
+      "C1": -0.3317023515701294,
+      "C2": -0.08201098442077637,
+      "rank_C1": 89,
+      "rank_C2": null,
+      "n_down_C1": 509,
+      "n_down_C2": 509,
+      "non_informative": 0
+    },
+    {
+      "X": "WDR18",
+      "Y": "PIH1D1",
+      "decile": 4,
+      "C1": -0.563968300819397,
+      "C2": -0.5812530517578125,
+      "rank_C1": 1,
+      "rank_C2": 31,
+      "n_down_C1": 172,
+      "n_down_C2": 512,
+      "non_informative": 0
+    },
+    {
+      "X": "ZMPSTE24",
+      "Y": "TRAM1",
+      "decile": 3,
+      "C1": 0.004959404468536377,
+      "C2": -0.010888636112213135,
+      "rank_C1": 338,
+      "rank_C2": null,
+      "n_down_C1": 510,
+      "n_down_C2": 355,
+      "non_informative": 0
+    },
+    {
+      "X": "RAD50",
+      "Y": "ARL4A",
+      "decile": 3,
+      "C1": 0.010199308395385742,
+      "C2": 0.010199308395385742,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 69,
+      "n_down_C2": 361,
+      "non_informative": 0
+    },
+    {
+      "X": "BMP2K",
+      "Y": "HMGCR",
+      "decile": 3,
+      "C1": 0.03065323829650879,
+      "C2": 0.03065323829650879,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 78,
+      "n_down_C2": 512,
+      "non_informative": 0
+    },
+    {
+      "X": "COMMD7",
+      "Y": "NUP37",
+      "decile": 3,
+      "C1": 0.06705498695373535,
+      "C2": 0.06705498695373535,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 511,
+      "n_down_C2": 366,
+      "non_informative": 0
+    },
+    {
+      "X": "LRP11",
+      "Y": "WDR89",
+      "decile": 2,
+      "C1": 0.0023523569107055664,
+      "C2": 0.0023523569107055664,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 512,
+      "n_down_C2": 134,
+      "non_informative": 0
+    },
+    {
+      "X": "DERL2",
+      "Y": "BAZ2B",
+      "decile": 2,
+      "C1": 0.026706427335739136,
+      "C2": 0.026706427335739136,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 512,
+      "n_down_C2": 510,
+      "non_informative": 0
+    },
+    {
+      "X": "SRBD1",
+      "Y": "ATF2",
+      "decile": 1,
+      "C1": -0.24469058215618134,
+      "C2": -0.013277247548103333,
+      "rank_C1": 20,
+      "rank_C2": null,
+      "n_down_C1": 511,
+      "n_down_C2": 507,
+      "non_informative": 0
+    },
+    {
+      "X": "COQ3",
+      "Y": "GPCPD1",
+      "decile": 1,
+      "C1": -0.13677820563316345,
+      "C2": -0.03516140580177307,
+      "rank_C1": 166,
+      "rank_C2": null,
+      "n_down_C1": 510,
+      "n_down_C2": 193,
+      "non_informative": 0
+    },
+    {
+      "X": "TMEM135",
+      "Y": "RALGPS2",
+      "decile": 1,
+      "C1": 0.011994794011116028,
+      "C2": 0.011994794011116028,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 542,
+      "n_down_C2": 345,
+      "non_informative": 0
+    },
+    {
+      "X": "EPN2",
+      "Y": "ITPR1",
+      "decile": 1,
+      "C1": 0.005846992135047913,
+      "C2": 0.005846992135047913,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 477,
+      "n_down_C2": 198,
+      "non_informative": 0
+    },
+    {
+      "X": "MAFIP",
+      "Y": "ARIH1",
+      "decile": 1,
+      "C1": 0.003489851951599121,
+      "C2": 0.003489851951599121,
+      "rank_C1": null,
+      "rank_C2": null,
+      "n_down_C1": 511,
+      "n_down_C2": 83,
+      "non_informative": 0
+    }
+  ],
+  "g1c_pre_registered": {
+    "problem": "generation-based readout is inherently truncation-limited and blind for most genes",
+    "change": "replace the endpoint with a token-level likelihood contrast: Delta = log P('-X' | knockdown X) - log P('-X' | knockdown Y) under forced decoding, which cannot be blind to X's rank",
+    "gate": "report coverage (fraction of targets with finite contrast); if <0.9 -> INSUFFICIENT",
+    "status": "pre-registered now, before any G1c run"
+  },
+  "superseded_file": {
+    "path": "D:\\Synthesis\\vcell\\VCIA_G1b_results.json",
+    "previous_verdict": "G1b KILL(null)",
+    "how_overwritten": "cron harvest job wrote the kernel's defective-gate verdict into this file and into VCIA_G1_status.md section 7; the cron job has been disabled and section 7 corrected (7a/7b/7c struck through, 7e/7f added)",
+    "kept_fields": [
+      "date",
+      "design",
+      "discipline",
+      "family",
+      "gates_pre_registered_unmodified",
+      "interpretation_vs_G1",
+      "kernel_status",
+      "local_recheck",
+      "model_license",
+      "subject"
+    ]
+  },
+  "context_from_prior_file": {
+    "family": "RIA / VCIA (Virtual-cell claim audit)",
+    "subject": "google/cellgemma-e4b perturbation-response gene-specificity",
+    "kernel_status": "COMPLETE",
+    "date": "2026-12-09",
+    "model_license": "Apache-2.0, (c) Google DeepMind (per official model card)",
+    "design": {
+      "MAX_NEW": 2048,
+      "N_TARGETS": 14,
+      "SEED": 20261208,
+      "bootstrap_draws": 20000,
+      "bootstrap_rng_seed": 20261209,
+      "signflip_rng_seed": 20261210,
+      "endpoint": "rank of X inside DOWN list (1-based, None if absent) + lfc(X)",
+      "informative_definition": "pair counted non_informative only if lfc(C1)==lfc(C2) AND generated text sig(C1)==sig(C2)",
+      "primary_statistic": "paired bootstrap 95% CI + sign-flip one-sided p on delta lfc = mean(C1-C2), alternative C1<C2"
+    },
+    "gates_pre_registered_unmodified": {
+      "n_rows_min": 8,
+      "informative_share_min": 0.8,
+      "PASS_requires": "CI upper < 0 AND one-sided p < 0.05",
+      "KILL_null": "CI upper >= 0 OR p > 0.05",
+      "INSUFFICIENT": "n_rows < 8 OR informative_share < 0.80"
+    },
+    "local_recheck": {
+      "tool": "recheck_g1b.py",
+      "reproduces_kernel_verdict_exactly": true,
+      "agree_share": true,
+      "agree_delta": true,
+      "agree_ci95": true,
+      "agree_p": true,
+      "agree_verdict": true,
+      "note": "Computed from downloaded g1b_rows.jsonl with the same SEED/SEED+1/SEED+2 numpy generators; no GPU, no re-run, no network."
+    },
+    "interpretation_vs_G1": "G1b confirms G1's KILL(null) with a valid instrument. G1 originally reached KILL with an 85%-blind metric (informative_share ~3/20); G1b raises informative_share to 14/14=1.0 by setting MAX_NEW=2048, and the gene-specificity signal remains statistically null. The two records coexist and are read together: G1 (defective metric, still null) + G1b (repaired metric, still null).",
+    "discipline": {
+      "actions": "read-only kaggle status/pull + artifact download + local numpy recompute + local file write",
+      "not_done": [
+        "no PR merge",
+        "no Zenodo publish/modify",
+        "no GPU re-run",
+        "no fabricated numbers"
+      ],
+      "hardcoded_values": "all numeric fields above are copied verbatim from the downloaded g1b_verdict.json and confirmed by an exact-match local recompute"
+    }
+  }
+}
