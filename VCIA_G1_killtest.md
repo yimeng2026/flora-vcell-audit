@@ -55,3 +55,14 @@ GPU 任务本身跑完全部 18 次生成并打印了逐靶点数值，但 kerne
 - kernel：`yimenglaoshi/ria-cellgemma-g1-kill-test`（version 2 日志 stdout 为原始数值来源）
 - 本地补算：`g1_verdict.py` → `VCIA_G1_killtest_results.json`
 - 随机种子：SEED=20261208（靶点匹配与生成采样）、bootstrap 20261208、置换 20261209
+
+
+---
+
+## Update 2026-12-11 — G1 n=20 COMPLETE (Kaggle T4) → KILL(null)
+
+Kernel `yimenglaoshi/ria-cellgemma-g1-kill-test` (id 150395254) = COMPLETE; real `google/cellgemma-e4b` (665 shards, 109.3 s); 58.7 min; not truncated.
+- delta(C1-C2) = **-0.030**, 95% CI **[-0.084, +0.008]** (upper crosses 0), one-sided **p=0.249**, n_valid=20, n_identical=0.
+- Prereg (CI upper>=0 AND p>0.05) => **G1 KILL(null)**.
+- This is the largest sample after n=6 (“PASS but fragile”) and G1b n=14 (KILL(null), p=0.058); all three trend to null => VCIA G1 stays `machine_checked`, **not** `numerically_reproduced`.
+- Artifacts: `data/g1_n20_rows.jsonl`, `data/g1_n20_verdict.json`. Registered as `NR-2026-vcia-g1-null` (garden-null-registry PR #2).
