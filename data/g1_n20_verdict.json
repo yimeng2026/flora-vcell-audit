@@ -1,0 +1,20 @@
+{
+  "n_rows": 20,
+  "n_valid": 20,
+  "n_identical": 0,
+  "mean_C1": -0.027734416723251342,
+  "mean_C2": 0.002556130290031433,
+  "delta": -0.030290547013282775,
+  "ci95": [
+    -0.08418024182319642,
+    0.008431482315063476
+  ],
+  "p_one_sided": 0.24863756812159393,
+  "in_down_C1": 2,
+  "in_down_C2": 0,
+  "verdict": "G1 KILL(null)",
+  "why": "C1 not significantly below matched null",
+  "elapsed_min": 58.6,
+  "budget_min": 240.0,
+  "truncated": false
+}
