@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "date": "2026-12-12",
+  "source_note": "全部条目由 2026-12-12 联网核实（Arc 官方/GitHub/新闻多源），URL 存在性经 tools/url_verify 同款方法确认",
+  "benchmarks": {
+    "cell_eval": {
+      "repo": "https://github.com/ArcInstitute/cell-eval",
+      "role": "VCC 官方评测套件；三维度：表达层(区分度/相关)、DE 层(p值/方向/重叠)、效应量排序",
+      "paper": "Arc Institute, Cell (State 配套)"
+    },
+    "vcc_2025": {
+      "task": "H1 hESC 内跨扰动泛化（CRISPRi 300 基因 / ~30 万细胞金标准；150/50/100 划分）",
+      "metrics": ["DES", "PDS", "MAE"],
+      "results": {
+        "winner": "百图生科 xTrimoSCPerturb（蛋白质信息条件）",
+        "runner_up": "天府锦城实验室 彭玺团队",
+        "participation_note": "参赛队数存在 1200+ 与 4325 两种公开表述（百度百科引不同来源）——登记为数据质量观察，非判据锚"
+      }
+    },
+    "vcc_2026": {
+      "task": "跨细胞系零样本：仅给目标细胞系未扰动对照 + 目标基因列表，从其他细胞系历史扰动迁移预测",
+      "results_announced": "2026-11-19",
+      "winner": {"team": "Illumina CellularAI", "composite": 0.4399,
+                 "method": "统计 meta 分析(逆方差/随机效应/Stouffer Z)+向零收缩+细胞系相似度加权；AI Agent 辅助算法搜索(~50万行研发代码)；2亿私有 CRISPRi 细胞/57 细胞系",
+                 "official_caveat": "0.4399 不等于 43.99% 预测准确率（官方明示）"},
+      "metric_inversions": {
+        "PDS_leader": "FlowState（第二名，纯公开数据：222 数据集/86 细胞背景）",
+        "DE_jaccard_leader": "Xaira X-Cell Transfer（第三名，4000万扰动细胞，最终方案=真实效应迁移+方向可信度校准）"
+      },
+      "organizer_finding": "头部模型对不同细胞系同一扰动的预测模式高度相似——背景特异性仍缺失；部分模型 DE 基因显著性过报（校准不足）",
+      "code": "https://github.com/Illumina/CellularAI"
+    },
+    "cellgemma": {
+      "org": "Google DeepMind", "license": "Apache-2.0",
+      "scale": "5.64 亿单细胞表达谱 / ~5000 亿 token；45 亿有效参数，消费级 GPU 可跑",
+      "headline": "32 基准恢复约 49% 可恢复生物学信号（基线 33%/最佳广覆盖 31%）",
+      "honest_declaration": "细胞培养层面概念验证，非临床疗法（官方与媒体双重声明）"
+    }
+  },
+  "audit_hooks": [
+    "综合分主张必须并列分解指标（VCIA-C-COMPOSITE）",
+    "泛化主张必须按细胞背景分解报告（VCIA-C-BGSPEC）",
+    "DE 检出主张必须报告精确率/过报率（VCIA-C-CALIB）",
+    "跨源数字不一致（参赛队数）登记为数据质量观察，不判缺陷"
+  ]
+}
